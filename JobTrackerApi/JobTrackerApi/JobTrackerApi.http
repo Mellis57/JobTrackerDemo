@@ -1,0 +1,47 @@
+@JobTrackerApi_HostAddress = http://localhost:5112
+
+# Job Applications (in-memory CRUD)
+
+GET {{JobTrackerApi_HostAddress}}/api/job-applications
+Accept: application/json
+
+###
+
+@jobApplicationId = 00000000-0000-0000-0000-000000000000
+GET {{JobTrackerApi_HostAddress}}/api/job-applications/{{jobApplicationId}}
+Accept: application/json
+
+###
+
+POST {{JobTrackerApi_HostAddress}}/api/job-applications
+Content-Type: application/json
+Accept: application/json
+
+{
+  "company": "Contoso",
+  "role": "Frontend Engineer",
+  "status": "Applied",
+  "appliedDate": "2025-12-13T00:00:00Z",
+  "notes": "Referred by X",
+  "url": "https://example.com/job/123"
+}
+
+###
+
+PUT {{JobTrackerApi_HostAddress}}/api/job-applications/{{jobApplicationId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "{{jobApplicationId}}",
+  "company": "Contoso",
+  "role": "Frontend Engineer",
+  "status": "Phone Screen",
+  "appliedDate": "2025-12-13T00:00:00Z",
+  "notes": "Scheduled for next week",
+  "url": "https://example.com/job/123"
+}
+
+###
+
+DELETE {{JobTrackerApi_HostAddress}}/api/job-applications/{{jobApplicationId}}
